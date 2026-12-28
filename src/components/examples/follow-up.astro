@@ -1,0 +1,149 @@
+---
+import { ArrowDownLeft, ArrowUpRight, Clock3, Folder, Square } from '@lucide/astro';
+import { tasks, waiting } from '../../lib/example';
+---
+
+<section class="mini follow-up" aria-labelledby="follow-ups">
+  <h2 id="follow-ups">You owe Maya a PDF</h2>
+  <p>
+    She owes you paper samples. Both are on her page, linked to the conversations where they came
+    up.
+  </p>
+  <div class="mini-visual">
+    <div class="switcher" role="radiogroup" aria-label="Show promises">
+      <label>
+        <input type="radio" name="direction" value="outgoing" checked />
+        <ArrowUpRight size={19} /> To do
+      </label>
+      <label>
+        <input type="radio" name="direction" value="incoming" />
+        <ArrowDownLeft size={19} /> Waiting
+      </label>
+    </div>
+    <svg viewBox="0 0 462 154" fill="currentColor" aria-live="polite">
+      <g transform="translate(9 0)">
+        <rect x="17" y="34" width="413" height="98" rx="22" fill="white" opacity=".41" />
+        <rect x="8" y="22" width="429" height="98" rx="22" fill="white" opacity=".69" />
+        <rect width="445" height="107" rx="22" fill="white" class="elevated" />
+        {[tasks[0], waiting[0]].map(({ title, when, project }, i) => (
+          <g class={i === 0 ? 'outgoing' : 'incoming'} role="img" aria-label={title + ', ' + when}>
+            {i ? (
+              <Clock3 x="22" y="40" size={26} color="#e19115" />
+            ) : (
+              <Square x="22" y="40" size={26} color="#b7b2c1" />
+            )}
+            <text x="62" y="45" font-size="21.5" font-weight="570">
+              {title}
+            </text>
+            <Folder
+              x="63"
+              y="59"
+              size={18}
+              color={project.tint}
+              fill={project.tint}
+              fill-opacity=".16"
+            />
+            <text x="89" y="74" font-size="17" fill="#6f677d">
+              Field Notes
+            </text>
+            <circle cx="198" cy="68" r="1.8" fill="#9d98ab" />
+            <text x="210" y="74" font-size="17" fill={i === 0 ? '#6538d9' : '#925009'}>
+              {when}
+            </text>
+          </g>
+        ))}
+        <use href="#maya" x="369" y="27" width="53" height="53" />
+      </g>
+    </svg>
+  </div>
+</section>
+<style>
+  .follow-up {
+    --switch-ink: #52277a;
+    background:
+      radial-gradient(ellipse at 30% 110%, #ffc8bb, transparent 67%),
+      linear-gradient(150deg, #fff2e9, #ffe4d0 66%, #ffd8b4);
+  }
+  .switcher {
+    position: relative;
+    margin: 0 auto 6%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-radius: 99px;
+    background: #84392210;
+    box-shadow: 0 0 0 1px #ffffffa4;
+    padding: 3px;
+    width: 61%;
+    font-size: clamp(14px, 3.9cqw, 18px);
+    color: #5d3940;
+    font-weight: 530;
+    isolation: isolate;
+  }
+  .switcher::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    top: 3px;
+    bottom: 3px;
+    left: 3px;
+    width: calc(50% - 3px);
+    border-radius: inherit;
+    background: white;
+    box-shadow:
+      0 1px 3px #631d5014,
+      0 3px 14px #631d5014;
+    transition: translate 0.28s var(--ease);
+  }
+  .switcher:has([value='incoming']:checked)::before {
+    translate: 100% 0;
+  }
+  label {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.32em;
+    cursor: pointer;
+    min-height: clamp(36px, 9cqw, 45px);
+    letter-spacing: -0.02em;
+    border-radius: inherit;
+  }
+  label:has(:checked) {
+    color: var(--switch-ink);
+  }
+  label:has(:focus-visible) {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+  }
+  input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+    margin: 0;
+  }
+  .outgoing,
+  .incoming {
+    transition:
+      opacity 0.22s var(--ease),
+      transform 0.32s var(--ease),
+      visibility 0.22s;
+  }
+  .mini-visual:has([value='incoming']:checked) .outgoing {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(-8px);
+  }
+  .mini-visual:has([value='outgoing']:checked) .incoming {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(8px);
+  }
+  @media (max-width: 540px) {
+    .switcher {
+      width: 75%;
+    }
+  }
+</style>

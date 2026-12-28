@@ -1,0 +1,89 @@
+---
+import { FileText, ArrowLeft, LinkHorizontal, Sparkles } from '@lucide/astro';
+---
+
+<section class="mini source" aria-labelledby="source-heading">
+  <h2 id="source-heading">Back to the source note</h2>
+  <p>
+    Ask your agent for the spine width and it can give you the number with Jon’s original meeting
+    note. Open the note to check before you print.
+  </p>
+  <div class="mini-visual">
+    <svg id="source-example" viewBox="0 0 462 221" fill="currentColor" aria-live="polite">
+      <g
+        class="raw"
+        role="img"
+        aria-label="What spine width did we agree on? You and Jon settled on 8 mm in the cover review."
+      >
+        <rect x="54" y="6" width="397" height="56" rx="28" fill="#6c41e6" />
+        <text x="252" y="41" font-size="20" text-anchor="middle" fill="white" font-weight="480">
+          What spine width did we agree on?
+        </text>
+        <g transform="translate(10 87)">
+          <rect width="372" height="117" rx="24" fill="white" class="elevated" />
+          <Sparkles x="21" y="24" size={23} color="#6a43dd" />
+          <text x="58" y="42" font-size="20" font-weight="480">
+            You and Jon settled on <tspan font-weight="680">8 mm</tspan>
+          </text>
+          <text x="58" y="70" font-size="20" font-weight="480">
+            in the cover review.
+          </text>
+          <LinkHorizontal x="58" y="82" size={17} color="#7d728f" />
+          <text x="82" y="96" font-size="15" font-weight="515" fill="#655b75">
+            1 source
+          </text>
+        </g>
+      </g>
+      <g
+        class="result"
+        role="img"
+        aria-label="Cover review, October 13. Jon Bell said to leave 8 mm for the spine on this paper stock."
+      >
+        <g transform="translate(12 11)">
+          <rect width="439" height="195" rx="24" fill="white" class="elevated" />
+          <use href="#jon" x="23" y="22" width="53" height="53" />
+          <text x="91" y="44" font-size="21" font-weight="620">
+            Jon Bell
+          </text>
+          <text x="91" y="67" font-size="16.5" fill="#6a607b">
+            Cover review · Oct 13
+          </text>
+          <rect x="264" y="96" width="59" height="26" rx="4" fill="#ffeb94" />
+          <text x="24" y="116" font-size="20">
+            “On this paper stock, leave 8 mm
+          </text>
+          <text x="24" y="145" font-size="20">
+            for the spine. I’ll double-check it
+          </text>
+          <text x="24" y="174" font-size="20">
+            in the morning.”
+          </text>
+        </g>
+      </g>
+    </svg>
+    <button
+      class="example-action"
+      data-switch
+      type="button"
+      data-view="initial"
+      aria-controls="source-example"
+    >
+      <span class="initial">
+        <FileText size={17} /> Read the original note
+      </span>
+      <span class="alternate">
+        <ArrowLeft size={17} /> Back to the answer
+      </span>
+    </button>
+  </div>
+</section>
+<style>
+  .source {
+    background:
+      radial-gradient(ellipse at 90% 106%, #b4cafa, transparent 69%),
+      linear-gradient(140deg, #f0eeff, #dde2ff 52%, #d3f1ff);
+  }
+  .source .example-action {
+    margin: 0 auto -1%;
+  }
+</style>

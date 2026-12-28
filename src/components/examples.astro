@@ -1,0 +1,26 @@
+---
+import Agents from './examples/agents.astro';
+import Morning from './examples/morning.astro';
+import FollowUp from './examples/follow-up.astro';
+import Source from './examples/source.astro';
+import Introduction from './examples/introduction.astro';
+import '../styles/examples.css';
+---
+
+<div class="examples">
+  <Morning />
+  <Agents />
+  <div class="pair">
+    <FollowUp />
+    <Source />
+  </div>
+  <Introduction />
+</div>
+<script>
+  for (const toggle of document.querySelectorAll<HTMLButtonElement>('[data-switch]')) {
+    toggle.addEventListener('click', () => {
+      toggle.dataset.view = toggle.dataset.view === 'initial' ? 'alternate' : 'initial';
+    });
+    toggle.setAttribute('data-ready', '');
+  }
+</script>

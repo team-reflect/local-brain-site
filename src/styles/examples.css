@@ -1,0 +1,166 @@
+.examples {
+  --gutter: clamp(74px, 7.5vw, 108px);
+  display: grid;
+  gap: var(--gutter);
+  margin-bottom: calc(var(--gutter) + 14px);
+}
+.examples .feature,
+.examples .pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+.examples .feature {
+  align-items: center;
+}
+.examples .description {
+  padding-left: 24px;
+}
+.examples p {
+  font-size: clamp(18px, 1.4vw, 21px);
+  line-height: 1.55;
+  color: var(--muted);
+  letter-spacing: -0.017em;
+}
+.examples .feature p {
+  margin: 22px 0 16px;
+  max-width: 405px;
+}
+.examples .art,
+.examples .mini {
+  position: relative;
+  border-radius: clamp(27px, 2.6vw, 38px);
+  box-shadow: inset 0 0 0 1px #47305c07;
+  overflow: hidden;
+  isolation: isolate;
+}
+.examples .art > svg,
+.examples .mini-visual > svg {
+  width: 100%;
+  letter-spacing: -0.02em;
+  overflow: visible;
+}
+.examples .elevated {
+  filter: drop-shadow(0 5px 9px #411d7021) drop-shadow(0 12px 20px #5b236a10);
+}
+.examples .raw,
+.examples .result {
+  transform-origin: center;
+  transition:
+    opacity 0.28s var(--ease),
+    transform 0.42s var(--ease),
+    visibility 0.28s;
+}
+.examples section:has([data-view='initial']) .result,
+.examples section:has([data-view='alternate']) .raw {
+  opacity: 0;
+  transform: translateY(8px) scale(0.95);
+  visibility: hidden;
+}
+.examples .example-action {
+  display: none;
+  color: #5a30c8;
+  font-size: 17px;
+  min-height: 44px;
+  font-weight: 580;
+  letter-spacing: -0.025em;
+  text-align: left;
+  transition: color 0.18s var(--ease);
+}
+.examples .example-action[data-ready] {
+  display: inline-flex;
+  align-items: center;
+}
+.examples .example-action span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.examples .example-action[data-view='alternate'] .initial,
+.examples .example-action[data-view='initial'] .alternate {
+  display: none;
+}
+.examples .example-action svg {
+  transition: transform 0.24s var(--ease);
+}
+.examples .mini {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(26px, 3vw, 42px) clamp(26px, 2.85vw, 40px) 30px;
+}
+.examples .mini h2 {
+  font-size: clamp(27px, 2.5vw, 37px);
+  line-height: 1.16;
+  margin-bottom: 12px;
+  text-wrap: pretty;
+}
+.examples .mini p {
+  font-size: clamp(17px, 1.31vw, 19px);
+  line-height: 1.53;
+}
+.examples .mini-visual {
+  width: 100%;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  padding-top: 30px;
+  container-type: inline-size;
+}
+@media (hover: hover) {
+  .examples .example-action:hover {
+    color: #391299;
+  }
+  .examples .example-action:hover .lucide-arrow-right {
+    transform: translateX(3px);
+  }
+  .examples .example-action:hover .lucide-arrow-left {
+    transform: translateX(-3px);
+  }
+}
+@media (max-width: 1050px) {
+  .examples .description {
+    padding-left: 0;
+  }
+  .examples .feature p {
+    max-width: 97%;
+    margin: 16px 0 10px;
+  }
+  .examples .example-action {
+    font-size: 16px;
+  }
+}
+@media (max-width: 760px) {
+  .examples {
+    --gutter: 68px;
+    width: min(100%, 530px);
+    margin-inline: auto;
+  }
+  .examples .feature,
+  .examples .pair {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .examples .description {
+    padding: 0 5px;
+  }
+  .examples .feature p {
+    max-width: 100%;
+  }
+  .examples .mini {
+    padding: 30px 24px 23px;
+  }
+  .examples .mini h2 {
+    font-size: clamp(24px, 6.5vw, 32px);
+  }
+  .examples .mini p {
+    font-size: 16.5px;
+  }
+  .examples .mini-visual {
+    padding-top: 28px;
+  }
+  .examples .mini-visual > svg {
+    width: 105%;
+    margin-left: -2.5%;
+  }
+}

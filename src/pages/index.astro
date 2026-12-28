@@ -5,13 +5,14 @@ import Download from '../components/download.astro';
 import Github from '../components/github.astro';
 import Daybreak from '../components/daybreak.astro';
 import Preview from '../components/preview.astro';
+import Examples from '../components/examples.astro';
 import Ownership from '../components/ownership.astro';
 import { license, releases, setup } from '../lib/product';
 import inter from '@fontsource-variable/inter/files/inter-latin-standard-normal.woff2?url';
 
-const title = 'Local Brain — An open-source personal CRM for Mac';
+const title = 'Local Brain | Your whole life in a SQLite file';
 const description =
-  'Let your AI assistant turn email and meeting notes into a daily brief of who needs a reply and what you promised. Free, open source, and stored on your Mac.';
+  'Local Brain is an open-source Mac app backed by SQLite. Your agents can read and update your contacts, conversations and tasks through the CLI or MCP.';
 ---
 
 <!doctype html>
@@ -38,6 +39,9 @@ const description =
         <a href="#how-it-works" class="how-link">
           How it works
         </a>
+        <a href="#agents" class="agent-link">
+          CLI &amp; MCP
+        </a>
         <Github />
         <a href="/download" class="compact-download">
           Download
@@ -49,23 +53,27 @@ const description =
         <div class="intro">
           <Daybreak />
           <h1 id="intro">
-            Pick up where <em>you left off.</em>
+            Your whole life{' '}
+            <span>
+              in a <em>SQLite file</em>
+            </span>
           </h1>
           <p>
-            A personal CRM your AI assistant keeps up to date.
-            <br /> See who’s waiting on you and what you promised.
+            A Mac app for keeping track of the people you know and what you owe them. Your agent
+            does the data entry.
           </p>
           <Download />
         </div>
         <Preview />
       </section>
       <div class="story" id="how-it-works">
+        <Examples />
         <Ownership />
       </div>
       <section class="closing" aria-labelledby="closing-title">
         <img src="/local-brain.png" alt="" width="122" height="122" loading="lazy" />
         <h2 id="closing-title">
-          Get <span>Local Brain</span> for Mac.
+          <span>Local Brain</span> for Mac
         </h2>
         <Download />
       </section>

@@ -4,24 +4,24 @@ import { siGithub } from 'simple-icons';
 import { github, setup } from '../lib/product';
 const questions = [
   {
-    question: 'How do I get my first brief?',
+    question: 'How do I get my data in?',
     answer:
-      'Create a brain on your Mac and choose an assistant, such as Claude Code or Codex. Pick what to import, then paste the setup instructions into your assistant. Confirm access and choose whether you want it to run each morning.',
+      'Choose the sources and how far back to go. Local Brain works with what your agent can already read, so you may need to connect your email or meeting notes there first. You set the schedule in your agent.',
   },
   {
-    question: 'What can I bring in?',
+    question: 'What’s in the SQLite file?',
     answer:
-      'Start small with a week of email, a few meeting transcripts or a folder of notes. Your assistant needs access to each source you choose. Connect Apple Calendar in Local Brain to see meetings next to your tasks.',
+      'Each brain is a folder you pick on your Mac. The brain.sqlite file holds your contacts, conversations, tasks and the links between them. Attachments go next to it in assets/. Back up the whole folder to keep both.',
   },
   {
-    question: 'What stays on my Mac?',
+    question: 'What leaves my Mac?',
     answer:
-      'Your records and files live in a folder you choose. Search works locally. When you ask a question or generate a brief, your AI provider can receive your prompt and relevant records. You can review changes in Ask before saving. External assistants can write directly, so check their permissions.',
+      'You can browse and search locally without a Local Brain account. When you use Ask or generate a brief in the app, your Claude or Codex provider can receive the prompt and relevant records. External agents have their own permissions and can write directly to your brain.',
   },
   {
-    question: 'Is Local Brain free?',
+    question: 'Do I need a subscription?',
     answer:
-      'Yes. The app is free to use and modify under the MIT license. You can browse, search and edit without an AI subscription. Ask and in-app briefs use the Claude or Codex command-line tool you’re signed in to. Your provider’s pricing applies.',
+      'Local Brain is free. Ask and in-app briefs use your existing Claude Code or Codex login. You pay your provider for any usage your plan doesn’t cover.',
   },
 ];
 ---
@@ -29,19 +29,21 @@ const questions = [
 <section class="ownership" aria-labelledby="open-source">
   <div>
     <h2 id="open-source">
-      Open source.
-      <br />
-      <em>Yours to keep.</em>
+      <em>Open source</em>
     </h2>
     <p>
-      Your contacts, notes and tasks live together in a folder on your Mac. Switch assistants and
-      the next one can pick up the same history. No Local Brain account required.
+      The{' '}
+      <a class="inline-link" href={github + '/blob/master/docs/launch-schema.md'}>
+        SQLite schema
+      </a>
+      , Mac app, CLI and MCP server are all on GitHub under the MIT license. If you stop using Local
+      Brain, you can still query every record with <code>sqlite3</code>.
     </p>
     <a href={github}>
       <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
         <path d={siGithub.path} />
       </svg>
-      View on GitHub <ArrowUpRight size={18} />
+      Local Brain on GitHub <ArrowUpRight size={18} />
     </a>
   </div>
   <div class="questions">
@@ -84,6 +86,22 @@ const questions = [
     font-size: 17px;
     font-weight: 580;
     letter-spacing: -0.02em;
+  }
+  code {
+    font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+    color: var(--ink);
+    font-size: 0.85em;
+  }
+  .inline-link,
+  details a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .inline-link {
+    display: inline;
+    font-size: inherit;
+    font-weight: inherit;
+    letter-spacing: inherit;
   }
   .questions {
     border-top: 1px solid #27114b1f;
