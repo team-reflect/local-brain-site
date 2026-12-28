@@ -1,0 +1,41 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+interface Props extends HTMLAttributes<'button'> {
+  /** Rectangle in the parent illustration’s SVG coordinates. */
+  area: [number, number, number, number];
+  box?: [number, number];
+  label: string;
+}
+const {
+  area: [x, y, w, h],
+  box: [width, height] = [470, 522],
+  label,
+  ...props
+} = Astro.props;
+---
+
+<button
+  type="button"
+  class="hit"
+  aria-label={label}
+  style={`left:${(x / width) * 100}%;top:${(y / height) * 100}%;width:${(w / width) * 100}%;height:${(h / height) * 100}%`}
+  {...props}
+/>
+<style>
+  .hit {
+    position: absolute;
+    border-radius: 9px;
+    transition: background-color 0.16s var(--ease);
+  }
+  .hit:focus-visible {
+    outline-offset: -1px;
+  }
+  @media (hover: hover) {
+    .hit:hover {
+      background-color: #6d42d910;
+    }
+  }
+  .hit:active {
+    background-color: #6d42d91f;
+  }
+</style>

@@ -181,7 +181,7 @@ export function ranges(): string {
     764,
     92,
   );
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 820" preserveAspectRatio="none">
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="820" viewBox="0 0 1440 820" preserveAspectRatio="none">
     <defs>
       <symbol id="pine" viewBox="0 0 30 100" preserveAspectRatio="none">
         <path d="M15 0 10 25l3-2-5 14 2-1-4 9 5-3-5 12 2 1-5 9 6-3-2 7-6 11 6-2-2 5L0 93l13-5v12h4V88l13 5-5-12 3 1-7-18 6 3-5-12 2 1-6-15 6 3-7-19 4 2Z"/>

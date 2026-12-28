@@ -23,14 +23,6 @@ export const meetings = [
     project: projects[1],
     person: 'jules',
   },
-  {
-    title: 'Lunch with Theo',
-    time: '12:30 PM',
-    end: '1:30 PM',
-    place: 'North Gallery',
-    project: projects[2],
-    person: 'theo',
-  },
 ] as const;
 
 export const tasks = [
