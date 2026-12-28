@@ -1,0 +1,150 @@
+---
+import { Building2, Folder, Route, Shuffle, UserRound } from '@lucide/astro';
+
+const contacts = [
+  { id: 'maya', title: 'Maya Chen', x: 269, y: 97 },
+  { id: 'jon', title: 'Jon Bell', x: 269, y: 295 },
+  { id: 'nina', title: 'Nina Reed', x: 446, y: 198 },
+  { id: 'you', title: 'You', x: 92, y: 198 },
+];
+---
+
+<section class="feature introduction" aria-labelledby="introduction-heading">
+  <div class="description">
+    <h2 id="introduction-heading">
+      Find a warm
+      <br />
+      <em>introduction.</em>
+    </h2>
+    <p>
+      Want to meet Nina, the publisher at Alder Press? You already know two people who work with
+      her. See how they’re connected and decide whom to ask.
+    </p>
+    <button
+      class="example-action"
+      type="button"
+      data-switch
+      aria-expanded="false"
+      aria-controls="introduction-example"
+    >
+      <span class="initial">
+        <Shuffle size={18} /> See the path through Jon
+      </span>
+      <span class="alternate">
+        <Shuffle size={18} /> See the path through Maya
+      </span>
+    </button>
+  </div>
+  <div class="art" id="introduction-example" aria-live="polite">
+    <svg viewBox="0 0 540 440" fill="currentColor">
+      <defs>
+        <pattern id="intro-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+          <circle cx="10" cy="10" r="1.4" fill="#9984bf" opacity=".32" />
+        </pattern>
+        <linearGradient id="you-color" x2=".5" y2="1">
+          <stop stop-color="#a274f2" />
+          <stop offset="1" stop-color="#5733d1" />
+        </linearGradient>
+      </defs>
+      <rect width="540" height="440" fill="url(#intro-grid)" />
+      <g opacity=".45" aria-hidden="true">
+        <g stroke="#a193df" stroke-width="1.65" fill="none">
+          <path d="M-20 55 92 198 5 365M156 425 92 198 107 33 287-49M107 33 269 97 400-70M107 33 7-23M374 43 269 97M374 43 446 198 558 14 374 43 437-90M446 198 461 373 269 295 107 33M269 295 52 331 92 198M446 198 590 288 461 373 552 482" />
+        </g>
+        <use href="#jules" x="82" y="8" width="50" height="50" />
+        <use href="#theo" x="434" y="346" width="54" height="54" />
+        <circle cx="374" cy="43" r="24" fill="white" />
+        <Building2 x="362" y="31" size={24} color="#7562ba" fill="#ece4ff" />
+        <circle cx="52" cy="331" r="23" fill="white" />
+        <Folder x="40" y="319" size={24} color="#10a8c2" fill="#a6e3fd" />
+      </g>
+      <path class="route maya" d="M92 198 269 97 446 198" />
+      <path class="route jon" d="M92 198 269 295 446 198" />
+      {contacts.map(({ id, title, x, y }) => (
+        <g transform={`translate(${x} ${y})`} class={`contact ${id}`}>
+          <circle r="46" class="halo" />
+          <circle r="39.5" fill="white" class="elevated" />
+          {id === 'you' ? (
+            <g>
+              <circle r="36" fill="url(#you-color)" />
+              <UserRound x="-20" y="-20" size={40} stroke-width={1.7} color="white" />
+            </g>
+          ) : (
+            <use href={`#${id}`} x="-36" y="-36" width="72" height="72" />
+          )}
+          <text
+            y="68"
+            font-size="18"
+            font-weight="610"
+            text-anchor="middle"
+            paint-order="stroke"
+            stroke="#efeaff"
+            stroke-width="6"
+            stroke-linejoin="round"
+          >
+            {title}
+          </text>
+        </g>
+      ))}
+      <g transform="translate(118 379)">
+        <rect width="304" height="44" rx="22" fill="white" class="elevated" />
+        <Route x="17" y="12" size={20} color="#6938df" />
+        <text class="raw" x="166" y="28" text-anchor="middle" font-size="17" font-weight="520">
+          Maya reports directly to Nina
+        </text>
+        <text class="result" x="166" y="28" text-anchor="middle" font-size="17" font-weight="520">
+          Jon and Nina are colleagues
+        </text>
+      </g>
+    </svg>
+  </div>
+</section>
+<style>
+  .art {
+    background:
+      radial-gradient(ellipse at 20% 80%, #d1e5ff, transparent 70%),
+      linear-gradient(115deg, #dfd8ff, #f1e5ff 67%, #e1cef7);
+  }
+  .route {
+    fill: none;
+    stroke-linecap: round;
+    stroke: #7847f1;
+    stroke-width: 4;
+    stroke-linejoin: round;
+  }
+  .halo {
+    fill: #926eff38;
+    stroke: #8655f7;
+    stroke-width: 2.4;
+  }
+  .contact,
+  .halo,
+  .route {
+    transition:
+      opacity 0.4s var(--ease),
+      stroke 0.35s var(--ease),
+      stroke-width 0.35s var(--ease);
+  }
+  section:has([aria-expanded='false']) .route.jon,
+  section:has([aria-expanded='true']) .route.maya {
+    stroke: #aa80ec;
+    stroke-width: 3;
+    stroke-dasharray: 5 8;
+  }
+  section:has([aria-expanded='false']) .contact.jon .halo,
+  section:has([aria-expanded='true']) .contact.maya .halo {
+    opacity: 0;
+  }
+  section:has([aria-expanded='false']) .contact.jon,
+  section:has([aria-expanded='true']) .contact.maya {
+    opacity: 0.8;
+  }
+  @media (min-width: 761px) {
+    .art {
+      order: -1;
+    }
+    .description {
+      padding-left: 7%;
+    }
+  }
+</style>

@@ -1,0 +1,25 @@
+---
+import Morning from './examples/morning.astro';
+import FollowUp from './examples/follow-up.astro';
+import Source from './examples/source.astro';
+import Introduction from './examples/introduction.astro';
+import '../styles/examples.css';
+---
+
+<div class="examples">
+  <Morning />
+  <div class="pair">
+    <FollowUp />
+    <Source />
+  </div>
+  <Introduction />
+</div>
+<script>
+  for (const toggle of document.querySelectorAll<HTMLButtonElement>('[data-switch]')) {
+    toggle.addEventListener('click', () => {
+      const expanded = toggle.getAttribute('aria-expanded') === 'true';
+      toggle.setAttribute('aria-expanded', String(!expanded));
+    });
+    toggle.setAttribute('data-ready', '');
+  }
+</script>

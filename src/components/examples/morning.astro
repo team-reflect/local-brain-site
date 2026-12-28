@@ -1,0 +1,173 @@
+---
+import { ArrowLeft, ArrowRight, LinkHorizontal, Sparkles } from '@lucide/astro';
+---
+
+<section class="feature morning" aria-labelledby="morning-heading">
+  <div class="description">
+    <h2 id="morning-heading">
+      A head start
+      <br />
+      <em>every morning.</em>
+    </h2>
+    <p>
+      Wake up to a plan drawn from the emails and meeting notes you choose. Your assistant can
+      prepare it overnight, even with Local Brain closed.
+    </p>
+    <button
+      type="button"
+      aria-controls="morning-example"
+      aria-expanded="false"
+      class="example-action"
+      data-switch
+    >
+      <span class="initial">
+        Read today’s brief <ArrowRight size={18} />
+      </span>
+      <span class="alternate">
+        <ArrowLeft size={18} /> Back to the sources
+      </span>
+    </button>
+  </div>
+  <div class="art" id="morning-example" aria-live="polite">
+    <svg viewBox="0 0 540 440" fill="currentColor">
+      <defs>
+        <linearGradient id="book-sky" x2="0" y2="1">
+          <stop stop-color="#5656c1" />
+          <stop offset=".47" stop-color="#bb92f2" />
+          <stop offset=".7" stop-color="#ffb29c" />
+          <stop offset="1" stop-color="#ffdf99" />
+        </linearGradient>
+        <linearGradient id="morning-icon" x2=".22" y2="1">
+          <stop stop-color="#a673ff" />
+          <stop offset="1" stop-color="#542ceb" />
+        </linearGradient>
+        <clipPath id="cover">
+          <rect width="123" height="158" rx="5" />
+        </clipPath>
+      </defs>
+      <g
+        fill="none"
+        stroke="white"
+        opacity=".72"
+        stroke-width="1.3"
+        transform="translate(282 218) rotate(-26)"
+      >
+        <ellipse rx="182" ry="197" />
+        <ellipse rx="249" ry="270" />
+        <ellipse rx="316" ry="342" />
+      </g>
+      <g
+        class="raw"
+        role="img"
+        aria-label="Maya wants one PDF by noon. Your studio visit runs from 11 to 11:45."
+      >
+        <g transform="translate(307 32) rotate(11 65 79)">
+          <g class="elevated">
+            <rect x="3" y="2" width="128" height="163" rx="6" fill="#473374" />
+            <rect x="3" y="1" width="125" height="161" rx="6" fill="#f8f5ff" />
+            <g clip-path="url(#cover)">
+              <rect width="124" height="158" fill="url(#book-sky)" />
+              <circle cx="81" cy="88" r="18" fill="#fff7c1" />
+              <path fill="#cc719d" d="M0 89 25 76l13 12 13-2 31 18 41-20v76H0" />
+              <path fill="#6941a5" d="M0 107 24 90l34 13 11 13 34-19 24-10v73H0" />
+              <path fill="#372762" d="M0 115q54-13 100 35l23-11v22H0" />
+              <path fill="#30295b" d="M124 99q-27 9-70 47v15h70z" />
+              <path fill="#210947" opacity=".25" d="M5 0h2v158H5z" />
+              <text
+                x="66"
+                y="35"
+                fill="white"
+                font-size="18"
+                font-family="Georgia,serif"
+                text-anchor="middle"
+                font-style="italic"
+              >
+                Field Notes
+              </text>
+              <path d="M48 47H83" stroke="white" stroke-linecap="round" opacity=".75" />
+            </g>
+          </g>
+        </g>
+        <g transform="translate(60 124) rotate(-5 202 70)">
+          <rect class="elevated" width="413" height="138" rx="23" fill="white" />
+          <use href="#maya" x="21" y="21" width="49" height="49" />
+          <text x="83" y="41" font-size="20" font-weight="630">
+            Maya Chen
+          </text>
+          <text x="83" y="65" font-size="16.5" fill="#766e83">
+            Friday print slot
+          </text>
+          <text x="389" y="40" font-size="15" fill="#766e83" text-anchor="end">
+            8:12 AM
+          </text>
+          <text x="24" y="105" font-size="18.5">
+            Could you send one PDF by noon today?
+          </text>
+        </g>
+        <g transform="translate(97 280) rotate(4 180 49)">
+          <rect class="elevated" width="369" height="99" rx="23" fill="white" />
+          <rect x="25" y="24" width="5" height="51" rx="2.5" fill="#ffa32a" />
+          <text x="47" y="44" font-size="19" font-weight="580">
+            Studio visit with Jules
+          </text>
+          <text x="47" y="69" font-size="17" fill="#766e83">
+            11:00 – 11:45 AM
+          </text>
+          <use href="#jules" x="298" y="24" width="49" height="49" />
+        </g>
+      </g>
+      <g
+        class="result"
+        role="img"
+        aria-label="Your brief suggests sending the proof before the studio visit so you don’t miss the noon deadline."
+      >
+        <g transform="translate(54 104) rotate(-3 213 115)">
+          <rect class="elevated" width="432" height="232" rx="27" fill="white" />
+          <Sparkles x="26" y="25" size={26} color="#7542ec" />
+          <text x="64" y="47" font-size="22" font-weight="640">
+            Daily brief
+          </text>
+          <text x="403" y="46" text-anchor="end" font-size="15" fill="#766d82">
+            8:16 AM
+          </text>
+          <g font-size="20">
+            <text x="27" y="92" font-weight="630">
+              Send Maya the proof before you go.
+            </text>
+            <text x="27" y="125">
+              Your studio visit ends at 11:45, just
+            </text>
+            <text x="27" y="153">
+              15 minutes before the PDF is due.
+            </text>
+          </g>
+          <LinkHorizontal x="27" y="184" size={19} color="#665d77" />
+          <text x="54" y="200" font-size="16.5" font-weight="520" fill="#665d77">
+            2 sources
+          </text>
+        </g>
+      </g>
+      <g class="medallion" transform="translate(82 84)">
+        <circle r="34" fill="url(#morning-icon)" stroke="white" stroke-width="3" />
+        <path
+          fill="white"
+          d="M-5-18Q-3-3 11 0-3 2-5 17-7 2-21 0-7-3-5-18M11-20Q12-13 19-12 12-11 11-4 10-11 3-12 10-13 11-20M13 5Q14 10 19 11 14 12 13 17 12 12 7 11 12 10 13 5"
+        />
+      </g>
+    </svg>
+  </div>
+</section>
+<style>
+  .art {
+    background:
+      radial-gradient(ellipse at top left, #fff0dc, transparent 65%),
+      linear-gradient(145deg, #ffe0dc, #e3ceff 72%, #cfbbff);
+  }
+  .medallion {
+    filter: drop-shadow(0 5px 10px #46137640);
+    transition: transform 0.5s var(--ease);
+  }
+  section:has([aria-expanded='true']) .medallion {
+    transform: translate(448px, 86px) rotate(14deg);
+  }
+</style>

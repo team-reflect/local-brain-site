@@ -1,0 +1,41 @@
+import { expect, test } from '@playwright/test';
+
+test('switches between the morning sources and the resulting brief', async ({ page }) => {
+  await page.goto('/#how-it-works');
+  const read = page.getByRole('button', { name: 'Read today’s brief' });
+  await expect(read).toHaveAttribute('aria-expanded', 'false');
+  await read.focus();
+  await page.keyboard.press('Enter');
+  const summary = page.getByText('Send Maya the proof before you go.');
+  await expect(summary).toBeVisible();
+  const back = page.getByRole('button', { name: 'Back to the sources' });
+  await expect(back).toBeFocused();
+  await back.press('Space');
+  await expect(summary).toBeHidden();
+  await expect(page.getByText('Could you send one PDF by noon today?')).toBeVisible();
+});
+
+test('separates your own tasks from promises made by other people', async ({ page }) => {
+  await page.goto('/');
+  const card = page.locator('.follow-up');
+  await expect(card.getByText('Send Maya the cover proof')).toBeVisible();
+  await page.getByRole('radio', { name: 'Waiting' }).check();
+  await expect(card.getByText('Paper samples from Maya')).toBeVisible();
+  await expect(card.getByText('Send Maya the cover proof')).toBeHidden();
+  await page.getByRole('radio', { name: 'Waiting' }).press('ArrowLeft');
+  await expect(card.getByText('Send Maya the cover proof')).toBeVisible();
+});
+
+test('checks an answer against the meeting note and compares two introductions', async ({
+  page,
+}) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Read the original note' }).click();
+  await expect(page.getByText(/On this paper stock/)).toBeVisible();
+  await page.getByRole('button', { name: 'Back to the answer' }).click();
+  await expect(page.getByText(/On this paper stock/)).toBeHidden();
+  await page.getByRole('button', { name: 'See the path through Jon' }).click();
+  await expect(page.getByText('Jon and Nina are colleagues')).toBeVisible();
+  await page.getByRole('button', { name: 'See the path through Maya' }).click();
+  await expect(page.getByText('Maya reports directly to Nina')).toBeVisible();
+});

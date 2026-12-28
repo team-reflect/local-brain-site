@@ -5,6 +5,7 @@ import Download from '../components/download.astro';
 import Github from '../components/github.astro';
 import Daybreak from '../components/daybreak.astro';
 import Preview from '../components/preview.astro';
+import Examples from '../components/examples.astro';
 import Ownership from '../components/ownership.astro';
 import { license, releases, setup } from '../lib/product';
 import inter from '@fontsource-variable/inter/files/inter-latin-standard-normal.woff2?url';
@@ -60,6 +61,7 @@ const description =
         <Preview />
       </section>
       <div class="story" id="how-it-works">
+        <Examples />
         <Ownership />
       </div>
       <section class="closing" aria-labelledby="closing-title">
