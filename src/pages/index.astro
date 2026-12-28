@@ -1,0 +1,83 @@
+---
+import '../styles/site.css';
+import Brand from '../components/brand.astro';
+import Download from '../components/download.astro';
+import Github from '../components/github.astro';
+import Daybreak from '../components/daybreak.astro';
+import Preview from '../components/preview.astro';
+import Ownership from '../components/ownership.astro';
+import { license, releases, setup } from '../lib/product';
+import inter from '@fontsource-variable/inter/files/inter-latin-standard-normal.woff2?url';
+
+const title = 'Local Brain — An open-source personal CRM for Mac';
+const description =
+  'Let your AI assistant turn email and meeting notes into a daily brief of who needs a reply and what you promised. Free, open source, and stored on your Mac.';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#faf9fe" />
+    <link rel="canonical" href={Astro.site} />
+    <link rel="icon" href="/local-brain.png" />
+    <link rel="apple-touch-icon" href="/local-brain.png" />
+    <link rel="preload" href={inter} as="font" type="font/woff2" crossorigin="anonymous" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={Astro.site} />
+  </head>
+  <body id="top">
+    <header class="shell site-header">
+      <Brand />
+      <nav aria-label="Main">
+        <a href="#how-it-works" class="how-link">
+          How it works
+        </a>
+        <Github />
+        <a href="/download" class="compact-download">
+          Download
+        </a>
+      </nav>
+    </header>
+    <main>
+      <section class="hero" aria-labelledby="intro">
+        <div class="intro">
+          <Daybreak />
+          <h1 id="intro">
+            Pick up where <em>you left off.</em>
+          </h1>
+          <p>
+            A personal CRM your AI assistant keeps up to date.
+            <br /> See who’s waiting on you and what you promised.
+          </p>
+          <Download />
+        </div>
+        <Preview />
+      </section>
+      <div class="story" id="how-it-works">
+        <Ownership />
+      </div>
+      <section class="closing" aria-labelledby="closing-title">
+        <img src="/local-brain.png" alt="" width="122" height="122" loading="lazy" />
+        <h2 id="closing-title">
+          Get <span>Local Brain</span> for Mac.
+        </h2>
+        <Download />
+      </section>
+    </main>
+    <footer class="shell">
+      <Brand />
+      <nav aria-label="Footer">
+        <a href={setup}>Setup guide</a>
+        <a href={license}>MIT license</a>
+        <a href={releases}>Releases</a>
+        <Github />
+      </nav>
+    </footer>
+  </body>
+</html>

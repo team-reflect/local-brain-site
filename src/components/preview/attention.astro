@@ -1,0 +1,114 @@
+---
+import { ArrowRight, Folder, Mail } from '@lucide/astro';
+import { tasks, waiting } from '../../lib/example';
+const lists = [
+  { title: 'Needs attention', items: tasks, y: 0 },
+  { title: 'Waiting on', items: waiting, y: 247 },
+];
+---
+
+<div class="attention">
+  <svg viewBox="0 0 404 522">
+    <path d="M0 0V522" stroke="#e9e6ef" stroke-width="2" />
+    {lists.map(({ title, items, y }, index) => (
+      <g transform={`translate(0 ${y})`}>
+        <text x="21" y="38" class="heading">
+          {title}
+        </text>
+        <g transform={`translate(${index === 0 ? 169 : 122} 21)`}>
+          <rect width="23" height="19" rx="9" fill={index === 0 ? '#f2f0f5' : '#ffefd7'} />
+          <text
+            x="11.5"
+            y="14"
+            text-anchor="middle"
+            font-size="12"
+            fill={index === 0 ? '#6b6176' : '#a85c0a'}
+          >
+            {items.length}
+          </text>
+        </g>
+        <text x="360" y="37" font-size="13.5" text-anchor="end" fill="#6639dd">
+          View all
+        </text>
+        <ArrowRight x="366" y="25" size={15} color="#6639dd" />
+        {items.map(({ title, project, person, when }, i) => (
+          <g transform={`translate(21 ${62 + i * 64})`}>
+            {index === 0 && (
+              <rect
+                x="1"
+                y="12"
+                width="16"
+                height="16"
+                rx="5"
+                fill="none"
+                stroke="#ccc8d4"
+                stroke-width="1.7"
+              />
+            )}
+            <g transform={`translate(${index === 0 ? 27 : 0} 0)`}>
+              <text y="15" font-size="15.3" font-weight="515">
+                {title}
+              </text>
+              <Folder
+                y="23"
+                size={14}
+                color={project.tint}
+                fill={project.tint}
+                fill-opacity=".18"
+              />
+              <text x="21" y="35" font-size="13" fill="#686174">
+                {project.name}
+              </text>
+            </g>
+            <use
+              href={`#${person}`}
+              x={when === 'Tomorrow' ? 254 : 278}
+              y="4"
+              width="32"
+              height="32"
+            />
+            <text
+              x="361"
+              text-anchor="end"
+              y="25"
+              font-size="13"
+              font-weight="460"
+              fill={index === 0 && i < 2 ? '#673bdb' : '#6c657c'}
+            >
+              {when}
+            </text>
+            {i < items.length - 1 && <path d="M0 51H361" stroke="#eeecf1" />}
+          </g>
+        ))}
+      </g>
+    ))}
+    <text x="21" y="466" class="heading">
+      Recent activity
+    </text>
+    <use href="#maya" x="21" y="476" width="32" height="32" />
+    <text x="64" y="489" font-size="14.5" font-weight="560">
+      Maya Chen
+    </text>
+    <text x="64" y="506" font-size="13" fill="#70677c">
+      Field Notes · Friday print slot
+    </text>
+    <Mail x="307" y="485" size={14} color="#70677c" />
+    <text x="381" y="497" font-size="13" fill="#70677c" text-anchor="end">
+      8:12 AM
+    </text>
+  </svg>
+</div>
+<style>
+  .attention > svg {
+    width: 100%;
+  }
+  .heading {
+    font-size: 18px;
+    font-weight: 640;
+  }
+  @media (max-width: 840px) {
+    .attention {
+      display: none;
+    }
+  }
+</style>

@@ -1,0 +1,17 @@
+---
+import { siApple } from 'simple-icons';
+import { license } from '../lib/product';
+---
+
+<div class="download">
+  <a class="primary" href="/download">
+    <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d={siApple.path} />
+    </svg>
+    Download for Mac
+  </a>
+  <div class="compatibility">
+    <a href={license}>Free &amp; open source</a>
+    <span aria-hidden="true">·</span>Apple silicon
+  </div>
+</div>

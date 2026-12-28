@@ -1,0 +1,236 @@
+---
+import {
+  CalendarDays,
+  ChevronDown,
+  ChevronsUpDown,
+  ChevronLeft,
+  ChevronRight,
+  Folder,
+  MessageCircle,
+  PanelLeft,
+  Plus,
+  Search,
+  Settings,
+  SquareCheckBig,
+  Users,
+} from '@lucide/astro';
+import { projects, tasks, waiting } from '../lib/example';
+import Portraits from './portraits.astro';
+import Brief from './preview/brief.astro';
+import Attention from './preview/attention.astro';
+
+const panels = [
+  { label: 'Today', Icon: CalendarDays },
+  { label: 'Ask', Icon: MessageCircle },
+  { label: 'Tasks', Icon: SquareCheckBig },
+  { label: 'Network', Icon: Users },
+];
+---
+
+<Portraits />
+<figure
+  class="window"
+  role="img"
+  aria-label="Local Brain on Mac. Today shows the cover proof you promised Maya by noon alongside a studio visit that ends at 11:45."
+>
+  <div class="window-body" aria-hidden="true">
+    <svg viewBox="0 0 198 66" class="traffic">
+      {['#ff6058', '#ffbe2d', '#28c841'].map((color, i) => (
+        <circle cx={27 + i * 20} cy="34" r="6.5" fill={color} />
+      ))}
+      <g color="#554f64">
+        <PanelLeft x="88" y="25" size={18} stroke-width={1.7} />
+        <Settings x="115" y="25" size={18} stroke-width={1.7} />
+        <ChevronLeft x="145" y="25" size={18} stroke-width={1.9} />
+        <ChevronRight x="169" y="25" size={18} opacity=".42" />
+      </g>
+    </svg>
+    <svg class="toolbar" viewBox="0 0 882 66">
+      <g class="paper">
+        <rect x="17" y="14" width="39" height="39" rx="13" fill="white" />
+      </g>
+      <text x="36" y="29" text-anchor="middle" fill="#6237e5" font-size="10.5" font-weight="680">
+        WED
+      </text>
+      <text x="36" y="45" text-anchor="middle" font-size="17" font-weight="530">
+        14
+      </text>
+      <text x="67" y="31" font-size="19.2" font-weight="670">
+        Good morning, Alex
+      </text>
+      <text x="67" y="49" font-size="13" fill="#565064">
+        Wednesday, October 14
+      </text>
+      <g class="paper">
+        <rect
+          x="642"
+          y="17"
+          width="170"
+          height="34"
+          rx="17"
+          fill="white"
+          fill-opacity=".72"
+          stroke="#ffffffbf"
+        />
+      </g>
+      <g fill="#504a60" color="#504a60" font-size="14">
+        <Search x="655" y="25" size={17} stroke-width={1.8} />
+        <text x="680" y="39">
+          Search
+        </text>
+        <text x="798" y="39" text-anchor="end" font-size="13">
+          ⌘K
+        </text>
+      </g>
+      <circle cx="841" cy="34" r="17.5" fill="#7144f8" class="paper" />
+      <Plus x="829" y="22" size={24} color="white" />
+    </svg>
+    <svg class="sidebar" viewBox="0 0 198 530">
+      {panels.map(({ label, Icon }, i) => (
+        <g transform={`translate(0 ${i * 36})`}>
+          {i === 0 && (
+            <rect x="10" y="0" width="178" height="34" rx="10" fill="#794cff" opacity=".15" />
+          )}
+          <Icon x="24" y="8" size={18} stroke-width={1.8} color={i === 0 ? '#6835e8' : '#272137'} />
+          <text x="53" y="22" font-size="15.5" font-weight={i === 0 ? '620' : '475'}>
+            {label}
+          </text>
+          {label === 'Tasks' && (
+            <text x="175" y="22" text-anchor="end" fill="#615a72" font-size="13.5">
+              {tasks.length + waiting.length}
+            </text>
+          )}
+        </g>
+      ))}
+      <text x="24" y="179" font-size="13" font-weight="580" fill="#686177">
+        Projects
+      </text>
+      <ChevronDown x="80" y="168" size={14} color="#686177" />
+      <Plus x="160" y="166" size={17} color="#686177" />
+      {projects.map(({ name, tint }, i) => (
+        <g transform={`translate(0 ${199 + i * 32})`}>
+          <Folder
+            x="25"
+            y="3"
+            size={16}
+            color={tint}
+            fill={tint}
+            fill-opacity=".18"
+            stroke-width={1.8}
+          />
+          <text x="53" y="16" font-size="14.4" font-weight="450">
+            {name}
+          </text>
+          {i < 3 && (
+            <text x="174" y="16" font-size="13" text-anchor="end" fill="#615a72">
+              {i === 2 ? 1 : 2}
+            </text>
+          )}
+        </g>
+      ))}
+      <circle cx="32" cy="449" r="4.6" fill="#17b587" />
+      <text x="53" y="454" fill="#635d72" font-size="13">
+        Synced today
+      </text>
+      <path d="M23 473H177" stroke="#292441" stroke-opacity=".12" />
+      <rect x="25" y="492" width="14" height="14" rx="4" fill="#7247ee" />
+      <text x="53" y="504" font-size="14.4" font-weight="550">
+        Personal
+      </text>
+      <ChevronsUpDown x="159" y="491" size={16} color="#635d72" />
+    </svg>
+    <svg class="small-header" viewBox="0 0 470 63">
+      {['#ff6058', '#ffbe2d', '#28c841'].map((color, i) => (
+        <circle cx={25 + i * 21} cy="32" r="7" fill={color} />
+      ))}
+      <text x="235" y="38" text-anchor="middle" font-weight="650" font-size="19">
+        Good morning, Alex
+      </text>
+      <Search x="419" y="21" size={22} stroke-width={1.8} color="#514961" />
+    </svg>
+    <div class="surface">
+      <Brief />
+      <Attention />
+    </div>
+  </div>
+</figure>
+<style>
+  .window {
+    width: min(1060px, 92%);
+    margin: auto;
+    position: relative;
+    container-type: inline-size;
+    background: linear-gradient(120deg, #f3f0ffaf, #fff9ffba 54%, #eae4ff9e);
+    -webkit-backdrop-filter: blur(42px) saturate(130%);
+    backdrop-filter: blur(42px) saturate(130%);
+    border-radius: clamp(21px, 2.2vw, 31px);
+    box-shadow:
+      0 0 0 1px #29143c22,
+      inset 0 1px 1px 0 #fffe,
+      inset 0 0 2px 1px #ffffff45,
+      0 2px 4px #34156312,
+      0 7px 14px #39156114,
+      0 22px 45px -12px #33146630;
+  }
+  .window-body {
+    display: grid;
+    grid-template-columns: 198fr 882fr;
+    grid-template-rows: auto auto;
+    align-items: start;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  .window-body :global(svg) {
+    font-family:
+      Inter,
+      -apple-system,
+      sans-serif;
+    letter-spacing: -0.02em;
+  }
+  .window-body {
+    color: #201d2e;
+    fill: #201d2e;
+  }
+  .window-body :global(.paper) {
+    filter: drop-shadow(0 1px 2px #24133023);
+  }
+  .window-body > svg {
+    width: 100%;
+  }
+  .surface {
+    background: white;
+    border-radius: 1.95cqw;
+    display: grid;
+    grid-template-columns: 470fr 404fr;
+    overflow: hidden;
+    margin-right: 0.74cqw;
+    box-shadow:
+      0 0 0 1px #21113910,
+      0 2px 5px #220e3b09;
+  }
+  .small-header {
+    display: none;
+  }
+  @media (max-width: 840px) {
+    .window {
+      max-width: 540px;
+    }
+    .window-body {
+      display: block;
+      padding: 0 1.6cqw 1.6cqw;
+    }
+    .traffic,
+    .sidebar,
+    .toolbar {
+      display: none;
+    }
+    .small-header {
+      display: block;
+    }
+    .surface {
+      display: block;
+      border-radius: 4.1cqw;
+      margin: 0;
+    }
+  }
+</style>

@@ -1,0 +1,49 @@
+{
+  "name": "local-brain-site",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "typecheck": "astro check",
+    "lint": "oxlint src tests playwright.config.ts astro.config.mjs",
+    "test": "playwright test",
+    "check": "npm run typecheck && npm run lint && npm test"
+  },
+  "dependencies": {
+    "@astrojs/vercel": "12.0.3",
+    "@fontsource-variable/inter": "6.0.1",
+    "@lucide/astro": "1.96.0",
+    "astro": "7.5.3",
+    "simple-icons": "16.42.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.66.1",
+    "@types/node": "24.19.5",
+    "oxlint": "1.100.0",
+    "prettier": "3.10.3",
+    "prettier-plugin-astro": "1.1.2",
+    "typescript": "6.0.3"
+  },
+  "overrides": {
+    "@vercel/routing-utils": {
+      "path-to-regexp": "6.3.0"
+    },
+    "@mapbox/node-pre-gyp": {
+      "tar": "8.2.3"
+    },
+    "svgo": {
+      "css-what": "8.1.0",
+      "css-select": {
+        "css-what": "8.1.0",
+        "domutils": "4.1.2"
+      }
+    }
+  }
+}
