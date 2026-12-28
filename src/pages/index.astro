@@ -10,7 +10,7 @@ import Ownership from '../components/ownership.astro';
 import { license, releases, setup } from '../lib/product';
 import inter from '@fontsource-variable/inter/files/inter-latin-standard-normal.woff2?url';
 
-const title = 'Local Brain | Your life in a SQLite file';
+const title = 'Local Brain | Your whole life in a SQLite file';
 const description =
   'Local Brain is an open-source Mac app backed by SQLite. Your agents can read and update your contacts, conversations and tasks through the CLI or MCP.';
 ---
@@ -53,11 +53,14 @@ const description =
         <div class="intro">
           <Daybreak />
           <h1 id="intro">
-            Your life in a <em>SQLite file.</em>
+            Your whole life{' '}
+            <span>
+              in a <em>SQLite file</em>
+            </span>
           </h1>
           <p>
-            Ask Claude Code to save your meeting notes. They show up in the Mac app, and Codex can
-            use them in a new session.
+            A Mac app for keeping track of the people you know and what you owe them. Your agent
+            does the data entry.
           </p>
           <Download />
         </div>
