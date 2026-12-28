@@ -1,0 +1,177 @@
+---
+const lights = [
+  [6, 24, 6],
+  [16, 32, 18],
+  [8, 37, 21],
+  [11, 39, 6],
+  [23, 42, 11],
+  [30, 39, 5],
+  [26, 48, 6],
+  [3, 32, 4],
+  [12, 27, 4],
+  [19, 25, 6],
+  [35, 12, 8],
+  [17, 16, 4],
+  [72, 37, 10],
+  [80, 34, 18],
+  [88, 29, 8],
+  [95, 33, 6],
+  [89, 19, 4],
+  [93, 22, 20],
+  [78, 26, 5],
+  [97, 25, 5],
+  [92, 39, 10],
+  [83, 14, 8],
+  [67, 13, 6],
+  [66, 43, 8],
+];
+---
+
+<div class="daybreak" aria-hidden="true">
+  <div class="sky">
+    <div class="sun"></div>
+    <svg viewBox="0 0 1440 820" preserveAspectRatio="none">
+      <g fill="white">
+        <path
+          opacity=".6"
+          d="M0 273 Q32 271 55 274 T133 285 L0 280 Z M88 290 Q113 287 172 292 L215 298Z"
+        />
+        <path opacity=".43" d="M0 308 Q52 294 91 304 T183 319 L323 337 Q203 328 134 324 T0 325Z" />
+        <path opacity=".53" d="M173 368 Q253 351 291 356 T398 365 L499 370 Q410 369 294 364Z" />
+        <path opacity=".7" d="M1440 274 Q1403 264 1364 274 T1206 297 Q1280 290 1440 289Z" />
+        <path
+          opacity=".52"
+          d="M1440 295 Q1361 299 1307 312 L1440 302Z M1340 323 Q1272 319 1222 327 L1137 333Z"
+        />
+        <path opacity=".64" d="M1379 360 Q1309 366 1287 372 L1193 376 Q1318 375 1379 360" />
+        <path opacity=".48" d="M1204 382 Q1068 371 1014 383 L929 394 Q1056 383 1204 382Z" />
+      </g>
+    </svg>
+    <svg class="flock" viewBox="0 0 135 72">
+      <path d="M3 30q11-2 18 5 3-11 18-15-11 6-15 17-2 5-6 1Q14 32 3 30M58 14q10-5 19 1Q82 6 94 6 84 9 80 18q-1 3-5 0-7-6-17-4M55 53q10-2 15 4 4-7 13-7-7 3-11 10-2 2-4 0-5-6-13-7M105 33q7-2 12 0 2-6 11-8-6 3-10 10-1 2-3 0-4-3-10-2" />
+    </svg>
+    {lights.map(([x, y, s]) => (
+      <i style={`left:${x}%;top:${y}%;width:${s}px`}></i>
+    ))}
+    <img class="ridges" src="/ridges.svg" width="1440" height="820" alt="" />
+  </div>
+</div>
+<style>
+  .daybreak {
+    position: absolute;
+    pointer-events: none;
+    inset: 0;
+    z-index: -1;
+  }
+  .sky {
+    position: absolute;
+    left: 0;
+    bottom: -340px;
+    width: 100%;
+    height: 820px;
+    background:
+      radial-gradient(ellipse 47% 37% at 50% 27%, #fff 3%, #fffeffda 41%, transparent 91%),
+      radial-gradient(ellipse 30% 25% at 84% 45%, #ffdc9a 2%, #ffc8b588 39%, transparent 76%),
+      radial-gradient(ellipse 32% 30% at 16% 48%, #ffcecf99, transparent 80%),
+      linear-gradient(
+        var(--paper) 0%,
+        #e5ddff 20%,
+        #d7caff 34%,
+        #efdbfa 46%,
+        #ffdfce 54%,
+        #fff3e4 64%
+      );
+  }
+
+  .sky > svg:first-of-type,
+  .ridges {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    inset: 0;
+  }
+  .sky::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      var(--paper),
+      transparent 9%,
+      transparent 62%,
+      #f9f7ff44 71%,
+      #faf9feb3 84%,
+      var(--paper)
+    );
+  }
+  .sun {
+    position: absolute;
+    left: 84%;
+    top: 44.5%;
+    translate: -50% -50%;
+    width: clamp(64px, 5.8vw, 96px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: linear-gradient(#fffffb, #fffad8 68%, #ffebb1);
+    box-shadow:
+      0 0 28px 8px #fffdd99c,
+      0 0 82px 50px #ffe5a268;
+  }
+
+  .flock {
+    position: absolute;
+    width: clamp(82px, 9.2vw, 144px);
+    top: 34%;
+    left: 13%;
+    fill: #6750ac;
+    opacity: 0.86;
+  }
+  i {
+    aspect-ratio: 1;
+    position: absolute;
+    background: white;
+    clip-path: polygon(
+      50% 0,
+      59% 30%,
+      68% 40%,
+      100% 50%,
+      68% 59%,
+      59% 68%,
+      50% 100%,
+      41% 68%,
+      32% 59%,
+      0 50%,
+      32% 41%,
+      41% 32%
+    );
+  }
+  @media (max-width: 900px) {
+    .flock {
+      left: 7%;
+      top: 38%;
+    }
+    .sun {
+      left: 86%;
+      top: 45.6%;
+    }
+    .sky {
+      height: 710px;
+      bottom: -294px;
+    }
+  }
+  @media (max-width: 660px) {
+    .sky {
+      height: 580px;
+      bottom: -241px;
+    }
+    .flock {
+      left: 3%;
+      width: 58px;
+      top: 42%;
+    }
+    .sun {
+      left: 89%;
+      width: 49px;
+      top: 47%;
+    }
+  }
+</style>

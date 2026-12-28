@@ -1,0 +1,176 @@
+---
+import { ArrowUpRight } from '@lucide/astro';
+import { siGithub } from 'simple-icons';
+import { github, setup } from '../lib/product';
+const questions = [
+  {
+    question: 'How do I get my first brief?',
+    answer:
+      'Create a brain on your Mac and choose an assistant, such as Claude Code or Codex. Pick what to import, then paste the setup instructions into your assistant. Confirm access and choose whether you want it to run each morning.',
+  },
+  {
+    question: 'What can I bring in?',
+    answer:
+      'Start small with a week of email, a few meeting transcripts or a folder of notes. Your assistant needs access to each source you choose. Connect Apple Calendar in Local Brain to see meetings next to your tasks.',
+  },
+  {
+    question: 'What stays on my Mac?',
+    answer:
+      'Your records and files live in a folder you choose. Search works locally. When you ask a question or generate a brief, your AI provider can receive your prompt and relevant records. You can review changes in Ask before saving. External assistants can write directly, so check their permissions.',
+  },
+  {
+    question: 'Is Local Brain free?',
+    answer:
+      'Yes. The app is free to use and modify under the MIT license. You can browse, search and edit without an AI subscription. Ask and in-app briefs use the Claude or Codex command-line tool you’re signed in to. Your provider’s pricing applies.',
+  },
+];
+---
+
+<section class="ownership" aria-labelledby="open-source">
+  <div>
+    <h2 id="open-source">
+      Open source.
+      <br />
+      <em>Yours to keep.</em>
+    </h2>
+    <p>
+      Your contacts, notes and tasks live together in a folder on your Mac. Switch assistants and
+      the next one can pick up the same history. No Local Brain account required.
+    </p>
+    <a href={github}>
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d={siGithub.path} />
+      </svg>
+      View on GitHub <ArrowUpRight size={18} />
+    </a>
+  </div>
+  <div class="questions">
+    {questions.map(({ question, answer }, index) => (
+      <details>
+        <summary>
+          {question}
+          <span aria-hidden="true"></span>
+        </summary>
+        <p>
+          {answer} {index === 0 && <a href={setup}>Read the setup guide</a>}
+        </p>
+      </details>
+    ))}
+  </div>
+</section>
+<style>
+  .ownership {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 76px;
+    padding-inline: 24px;
+  }
+  p {
+    line-height: 1.55;
+    color: var(--muted);
+    letter-spacing: -0.018em;
+    max-width: 424px;
+  }
+  h2 + p {
+    margin: 24px 0 27px;
+    font-size: 20px;
+  }
+  a {
+    color: var(--accent);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 17px;
+    font-weight: 580;
+    letter-spacing: -0.02em;
+  }
+  .questions {
+    border-top: 1px solid #27114b1f;
+  }
+  details {
+    border-bottom: 1px solid #27114b1f;
+  }
+  details p {
+    padding-bottom: 24px;
+    max-width: none;
+  }
+  details a {
+    display: inline;
+    font-size: inherit;
+  }
+  summary {
+    list-style: none;
+    cursor: pointer;
+    display: flex;
+    font-size: 20px;
+    letter-spacing: -0.035em;
+    align-items: center;
+    gap: 12px;
+    justify-content: space-between;
+    font-weight: 560;
+    padding: 25px 0;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  span {
+    width: 18px;
+    height: 18px;
+    position: relative;
+    flex: none;
+  }
+  span::before,
+  span::after {
+    content: '';
+    width: 16px;
+    height: 2px;
+    border-radius: 99px;
+    background: currentColor;
+    position: absolute;
+    left: 1px;
+    top: 8px;
+  }
+  span::after {
+    rotate: 90deg;
+    transition: rotate 0.24s var(--ease);
+  }
+  [open] span::after {
+    rotate: 0deg;
+  }
+  @media (hover: hover) {
+    summary:hover {
+      color: var(--accent);
+    }
+    a:hover {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+  }
+  @media (max-width: 990px) {
+    .ownership {
+      padding: 0;
+      gap: 38px;
+    }
+    h2 + p,
+    summary {
+      font-size: 18px;
+    }
+  }
+  @media (max-width: 760px) {
+    .ownership {
+      grid-template-columns: 1fr;
+      padding-inline: 5px;
+      gap: 42px;
+    }
+    p {
+      max-width: 100%;
+    }
+    h2 + p {
+      margin: 18px 0 22px;
+    }
+    summary {
+      padding: 21px 0;
+    }
+  }
+</style>
