@@ -1,4 +1,5 @@
 ---
+import Agents from './examples/agents.astro';
 import Morning from './examples/morning.astro';
 import FollowUp from './examples/follow-up.astro';
 import Source from './examples/source.astro';
@@ -8,6 +9,7 @@ import '../styles/examples.css';
 
 <div class="examples">
   <Morning />
+  <Agents />
   <div class="pair">
     <FollowUp />
     <Source />
@@ -17,8 +19,7 @@ import '../styles/examples.css';
 <script>
   for (const toggle of document.querySelectorAll<HTMLButtonElement>('[data-switch]')) {
     toggle.addEventListener('click', () => {
-      const expanded = toggle.getAttribute('aria-expanded') === 'true';
-      toggle.setAttribute('aria-expanded', String(!expanded));
+      toggle.dataset.view = toggle.dataset.view === 'initial' ? 'alternate' : 'initial';
     });
     toggle.setAttribute('data-ready', '');
   }

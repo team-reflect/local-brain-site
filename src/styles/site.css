@@ -308,6 +308,7 @@ footer nav {
     padding: 9px 15px;
     font-size: 13px;
   }
+  .agent-link,
   .how-link {
     display: none;
   }

@@ -5,18 +5,18 @@ import { ArrowLeft, ArrowRight, LinkHorizontal, Sparkles } from '@lucide/astro';
 <section class="feature morning" aria-labelledby="morning-heading">
   <div class="description">
     <h2 id="morning-heading">
-      A head start
+      What changed
       <br />
-      <em>every morning.</em>
+      <em>overnight?</em>
     </h2>
     <p>
-      Wake up to a plan drawn from the emails and meeting notes you choose. Your assistant can
-      prepare it overnight, even with Local Brain closed.
+      Have your agent check your email and calendar every morning. By the time you open Local Brain,
+      you can see that the PDF due at noon needs to go out before 11.
     </p>
     <button
       type="button"
       aria-controls="morning-example"
-      aria-expanded="false"
+      data-view="initial"
       class="example-action"
       data-switch
     >
@@ -167,7 +167,7 @@ import { ArrowLeft, ArrowRight, LinkHorizontal, Sparkles } from '@lucide/astro';
     filter: drop-shadow(0 5px 10px #46137640);
     transition: transform 0.5s var(--ease);
   }
-  section:has([aria-expanded='true']) .medallion {
+  section:has([data-view='alternate']) .medallion {
     transform: translate(448px, 86px) rotate(14deg);
   }
 </style>

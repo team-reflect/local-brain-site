@@ -12,19 +12,20 @@ const contacts = [
 <section class="feature introduction" aria-labelledby="introduction-heading">
   <div class="description">
     <h2 id="introduction-heading">
-      Find a warm
+      Who knows
       <br />
-      <em>introduction.</em>
+      <em>Nina Reed?</em>
     </h2>
     <p>
-      Want to meet Nina, the publisher at Alder Press? You already know two people who work with
-      her. See how they’re connected and decide whom to ask.
+      Nina runs a publishing house. You’ve never met, but you’ve worked with two people there. Run{' '}
+      <code>brain intro &quot;Nina Reed&quot;</code> or open the graph to see who could introduce
+      you.
     </p>
     <button
       class="example-action"
       type="button"
       data-switch
-      aria-expanded="false"
+      data-view="initial"
       aria-controls="introduction-example"
     >
       <span class="initial">
@@ -100,6 +101,14 @@ const contacts = [
   </div>
 </section>
 <style>
+  code {
+    font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+    font-size: 0.82em;
+    color: var(--ink);
+    background: #855ae80d;
+    border-radius: 6px;
+    padding: 0.1em 0.21em;
+  }
   .art {
     background:
       radial-gradient(ellipse at 20% 80%, #d1e5ff, transparent 70%),
@@ -125,18 +134,18 @@ const contacts = [
       stroke 0.35s var(--ease),
       stroke-width 0.35s var(--ease);
   }
-  section:has([aria-expanded='false']) .route.jon,
-  section:has([aria-expanded='true']) .route.maya {
+  section:has([data-view='initial']) .route.jon,
+  section:has([data-view='alternate']) .route.maya {
     stroke: #aa80ec;
     stroke-width: 3;
     stroke-dasharray: 5 8;
   }
-  section:has([aria-expanded='false']) .contact.jon .halo,
-  section:has([aria-expanded='true']) .contact.maya .halo {
+  section:has([data-view='initial']) .contact.jon .halo,
+  section:has([data-view='alternate']) .contact.maya .halo {
     opacity: 0;
   }
-  section:has([aria-expanded='false']) .contact.jon,
-  section:has([aria-expanded='true']) .contact.maya {
+  section:has([data-view='initial']) .contact.jon,
+  section:has([data-view='alternate']) .contact.maya {
     opacity: 0.8;
   }
   @media (min-width: 761px) {

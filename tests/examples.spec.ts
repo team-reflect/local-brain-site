@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test';
 test('switches between the morning sources and the resulting brief', async ({ page }) => {
   await page.goto('/#how-it-works');
   const read = page.getByRole('button', { name: 'Read today’s brief' });
-  await expect(read).toHaveAttribute('aria-expanded', 'false');
+  await expect(read).toHaveAttribute('aria-controls', 'morning-example');
   await read.focus();
   await page.keyboard.press('Enter');
   const summary = page.getByText('Send Maya the proof before you go.');
@@ -58,4 +58,22 @@ test('uses local artwork with a readable default state when scripts are disabled
   expect(references).toEqual([]);
   await expect(page.getByText('Download for Mac').first()).toBeVisible();
   await page.close();
+});
+
+test('shows queries and the local MCP setup for each agent', async ({ page }) => {
+  await page.goto('/#agents');
+  const terminal = page.locator('#agents');
+  await expect(terminal.locator('code').filter({ hasText: 'brain --json retrieve' })).toBeVisible();
+  await terminal.getByRole('radio', { name: 'SQL' }).check();
+  await expect(
+    terminal.locator('code').filter({ hasText: 'SELECT title FROM tasks' }),
+  ).toBeVisible();
+  await expect(terminal.getByText('Paper samples from Maya')).toBeVisible();
+  await terminal.getByRole('radio', { name: 'MCP' }).check();
+  await expect(
+    terminal.locator('code').filter({ hasText: 'claude mcp add local-brain -- brain mcp' }),
+  ).toBeVisible();
+  await expect(
+    terminal.locator('code').filter({ hasText: 'codex mcp add local-brain -- brain mcp' }),
+  ).toBeVisible();
 });

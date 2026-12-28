@@ -51,8 +51,8 @@
     transform 0.42s var(--ease),
     visibility 0.28s;
 }
-.examples section:has([aria-expanded='false']) .result,
-.examples section:has([aria-expanded='true']) .raw {
+.examples section:has([data-view='initial']) .result,
+.examples section:has([data-view='alternate']) .raw {
   opacity: 0;
   transform: translateY(8px) scale(0.95);
   visibility: hidden;
@@ -76,8 +76,8 @@
   align-items: center;
   gap: 8px;
 }
-.examples .example-action[aria-expanded='true'] .initial,
-.examples .example-action[aria-expanded='false'] .alternate {
+.examples .example-action[data-view='alternate'] .initial,
+.examples .example-action[data-view='initial'] .alternate {
   display: none;
 }
 .examples .example-action svg {

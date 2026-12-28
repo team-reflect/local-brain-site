@@ -10,10 +10,10 @@ test('offers the official download, source code, license and setup instructions'
   const downloads = page.getByRole('link', { name: /download/i });
   await expect(downloads).toHaveCount(3);
   for (const link of await downloads.all()) await expect(link).toHaveAttribute('href', '/download');
-  await expect(page.getByText('View on GitHub')).toHaveAttribute('href', github);
+  await expect(page.getByText('Local Brain on GitHub')).toHaveAttribute('href', github);
   await expect(page.getByText('Free & open source').first()).toHaveAttribute('href', license);
   await expect(page.getByText('Setup guide', { exact: true })).toHaveAttribute('href', setup);
-  await page.getByText('How do I get my first brief?').click();
+  await page.getByText('How do I get my data in?').click();
   await expect(page.getByText('Read the setup guide')).toBeVisible();
 });
 
@@ -31,8 +31,8 @@ test('keeps the app preview and download in view across breakpoints', async ({ p
 
 test('provides a readable page with working disclosure controls', async ({ page }) => {
   await page.goto('/');
-  await page.getByText('What stays on my Mac?').click();
-  await expect(page.getByText(/Your records and files/)).toBeVisible();
+  await page.getByText('What leaves my Mac?').click();
+  await expect(page.getByText(/You can browse and search locally/)).toBeVisible();
   const results = await new AxeBuilder({ page })
     .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
     .analyze();
