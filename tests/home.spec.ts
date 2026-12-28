@@ -6,7 +6,12 @@ test('offers the official download, source code, license and setup instructions'
   page,
 }) => {
   await page.goto('/');
-  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(
+    'Your whole life in a SQLite file',
+  );
+  await expect(page.locator('.intro p')).toHaveText(
+    'A Mac app backed by brain.sqlite on your disk. Your own agents keep it updated and read it whenever a session needs context.',
+  );
   const downloads = page.getByRole('link', { name: /download/i });
   await expect(downloads).toHaveCount(3);
   for (const link of await downloads.all()) await expect(link).toHaveAttribute('href', '/download');

@@ -145,8 +145,16 @@ em {
   background-clip: text;
   -webkit-text-fill-color: transparent;
 }
+.intro code {
+  font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  font-size: 0.9em;
+  font-weight: 520;
+  letter-spacing: -0.045em;
+  white-space: nowrap;
+  color: #56349b;
+}
 .intro p {
-  max-width: min(650px, 88%);
+  max-width: min(688px, 88%);
   margin: 19px auto 30px;
   font-size: clamp(19px, 1.56vw, 23px);
   font-weight: 430;
