@@ -39,3 +39,23 @@ test('checks an answer against the meeting note and compares two introductions',
   await page.getByRole('button', { name: 'See the path through Maya' }).click();
   await expect(page.getByText('Maya reports directly to Nina')).toBeVisible();
 });
+
+test('uses local artwork with a readable default state when scripts are disabled', async ({
+  browser,
+  baseURL,
+}) => {
+  const page = await browser.newPage({ baseURL, javaScriptEnabled: false });
+  await page.goto('/');
+  await expect(page.getByText('Could you send one PDF by noon today?')).toBeVisible();
+  await expect(page.locator('[data-switch]:visible')).toHaveCount(0);
+  const references = await page
+    .locator('svg use')
+    .evaluateAll((uses) =>
+      uses
+        .map((use) => use.getAttribute('href'))
+        .filter((href) => !href?.startsWith('#') || !document.getElementById(href.slice(1))),
+    );
+  expect(references).toEqual([]);
+  await expect(page.getByText('Download for Mac').first()).toBeVisible();
+  await page.close();
+});

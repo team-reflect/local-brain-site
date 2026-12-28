@@ -71,9 +71,6 @@
   display: inline-flex;
   align-items: center;
 }
-.examples .example-action:not([data-ready]) {
-  display: none;
-}
 .examples .example-action span {
   display: inline-flex;
   align-items: center;
