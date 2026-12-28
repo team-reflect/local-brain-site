@@ -1,0 +1,231 @@
+---
+import { ArrowRight, Search, X } from '@lucide/astro';
+import { people } from '../../lib/people';
+import { tasks, waiting } from '../../lib/example';
+---
+
+<dialog id="records" aria-labelledby="record-title">
+  <div class="sheet">
+    <div class="heading">
+      <h2 id="record-title">Sources</h2>
+      <form method="dialog">
+        <button aria-label="Close sources">
+          <X size={20} />
+        </button>
+      </form>
+    </div>
+    {people.map(({ id, name, note, quote }) => (
+      <article data-record={id}>
+        <div class="author">
+          <svg viewBox="0 0 64 64" width="40" height="40" aria-hidden="true">
+            <use href={id === 'nina' ? '#maya' : '#' + id} width="64" height="64" />
+          </svg>
+          <div>
+            <h3>{note}</h3>
+            <p>{id === 'nina' ? 'Maya Chen on Nina Reed' : name}</p>
+          </div>
+        </div>
+        <p>{quote.join(' ')}</p>
+      </article>
+    ))}
+  </div>
+</dialog>
+<dialog id="sample-search" aria-label="Search fictional records">
+  <div class="sheet">
+    <div class="heading">
+      <Search size={21} />
+      <input
+        type="search"
+        aria-label="Search sample data"
+        placeholder="Search sample data"
+        autocomplete="off"
+        maxlength="80"
+        spellcheck="false"
+      />
+      <form method="dialog">
+        <button aria-label="Close search">
+          <X size={20} />
+        </button>
+      </form>
+    </div>
+    <div class="matches">
+      {people.map(({ id, name, org, project, note, quote }) => (
+        <button
+          data-go="Network"
+          data-person={id}
+          data-match={[name, org, project, note, ...quote].join(' ').toLowerCase()}
+        >
+          <svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true">
+            <use href={`#${id}`} width="64" height="64" />
+          </svg>
+          <span>
+            {name}
+            <small>{org}</small>
+          </span>
+          <ArrowRight size={17} />
+        </button>
+      ))}
+      {[...tasks, ...waiting].map(({ title, project, person }, index) => (
+        <button
+          data-go="Tasks"
+          data-result={index}
+          data-person={person}
+          data-match={[title, project.name, people.find((p) => p.id === person)?.name]
+            .join(' ')
+            .toLowerCase()}
+        >
+          <i style={`--project:${project.tint}`}></i>
+          <span>
+            {title}
+            <small>{project.name}</small>
+          </span>
+          <ArrowRight size={17} />
+        </button>
+      ))}
+      <p class="empty" hidden>
+        Try a name like Maya or a project like Field Notes.
+      </p>
+    </div>
+  </div>
+</dialog>
+<style>
+  dialog {
+    background: white;
+    color: var(--ink);
+    border: none;
+    width: min(430px, 90vw);
+    max-height: 80dvh;
+    text-align: left;
+    padding: 0;
+    border-radius: 23px;
+    box-shadow:
+      0 0 0 1px #20153120,
+      0 10px 35px #190a4826,
+      0 20px 64px #26103b26;
+    -webkit-user-select: text;
+    user-select: text;
+    overscroll-behavior: contain;
+    font-size: 15px;
+    letter-spacing: -0.015em;
+  }
+  dialog::backdrop {
+    background: #170d3161;
+    backdrop-filter: blur(5px);
+  }
+  .sheet {
+    padding: 0 23px;
+  }
+  .heading,
+  .author,
+  button:not([hidden]) {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .heading {
+    position: sticky;
+    top: 0;
+    margin: 0 -23px;
+    padding: 15px 20px;
+    background: white;
+    border-bottom: 1px solid #eeeaf3;
+    z-index: 1;
+  }
+  form {
+    margin-left: auto;
+  }
+  h2 {
+    font-size: 20px;
+    font-weight: 630;
+    letter-spacing: -0.02em;
+  }
+  h3 {
+    font-weight: 590;
+    letter-spacing: -0.02em;
+    font-size: 16px;
+    text-wrap: wrap;
+  }
+  article {
+    padding: 20px 0 24px;
+  }
+  article + article {
+    border-top: 1px solid #eeeaf3;
+  }
+  article > p {
+    margin-top: 13px;
+    line-height: 1.5;
+  }
+  .heading button {
+    width: 33px;
+    height: 33px;
+    border-radius: 50%;
+    justify-content: center;
+    background: #f4f2f8;
+  }
+  .author p,
+  small {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 3px;
+    display: block;
+  }
+  input {
+    border: 0;
+    color: var(--ink);
+    font: inherit;
+    font-size: 16px;
+    line-height: 2;
+    min-width: 0;
+    flex: 1;
+  }
+  .matches {
+    max-height: min(55dvh, 420px);
+    overflow: auto;
+    margin: 0 -16px;
+    padding: 6px 0;
+  }
+  .matches button {
+    width: 100%;
+    padding: 10px 16px;
+    border-radius: 13px;
+    text-align: left;
+    font-weight: 530;
+  }
+  .matches button :global(svg) {
+    flex: none;
+  }
+  .matches button :global(svg:last-child) {
+    margin-left: auto;
+    color: #74658d;
+  }
+  .matches button:focus-visible {
+    outline-offset: -3px;
+  }
+  i {
+    background: var(--project);
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    margin: 12px;
+    flex: none;
+  }
+  .empty {
+    padding: 18px;
+  }
+  @media (hover: hover) {
+    button:hover {
+      background: #f3effc;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    dialog[open] {
+      animation: modal 0.2s var(--ease);
+    }
+    @keyframes modal {
+      from {
+        opacity: 0;
+        transform: scale(0.97) translateY(6px);
+      }
+    }
+  }
+</style>

@@ -1,0 +1,104 @@
+---
+import { Check, Clock3, Folder } from '@lucide/astro';
+import { tasks, waiting } from '../../lib/example';
+import Hit from './hit.astro';
+
+const groups = [
+  { name: 'To do', entries: tasks, top: 16 },
+  { name: 'Waiting', entries: waiting, top: 302 },
+];
+---
+
+<div class="tasks">
+  <svg viewBox="0 0 470 522" aria-hidden="true">
+    {groups.map(({ name, entries, top }, group) => (
+      <g transform={`translate(0 ${top})`}>
+        <text x="24" y="28" font-size="21" font-weight="650">
+          {name}
+        </text>
+        {entries.map(({ title, when, person, project }, i) => (
+          <g transform={`translate(24 ${45 + i * 74})`}>
+            {group === 0 ? (
+              <g data-check={i}>
+                <rect
+                  x="0"
+                  y="13"
+                  width="19"
+                  height="19"
+                  rx="6"
+                  fill="white"
+                  stroke="#c4bfce"
+                  stroke-width="1.8"
+                />
+                <Check x="2" y="15" size={15} color="white" stroke-width={3} />
+              </g>
+            ) : (
+              <Clock3 y="13" size={19} color="#d58d11" />
+            )}
+            <text
+              x="33"
+              y="21"
+              font-size="17"
+              font-weight="525"
+              data-strike={group === 0 ? i : undefined}
+            >
+              {title}
+            </text>
+            <Folder
+              x="33"
+              y="31"
+              size={15}
+              color={project.tint}
+              fill={project.tint}
+              fill-opacity=".15"
+            />
+            <text x="54" y="44" font-size="14" fill="#695f79">
+              {project.name}
+            </text>
+            <use href={`#${person}`} x="298" y="9" width="34" height="34" />
+            <text
+              x="422"
+              y="31"
+              text-anchor="end"
+              font-size="14"
+              fill={group === 0 ? '#6239d6' : '#6c627a'}
+            >
+              {when}
+            </text>
+            {i < entries.length - 1 && <path d="M0 61H422" stroke="#eeeaf2" />}
+          </g>
+        ))}
+      </g>
+    ))}
+  </svg>
+  {tasks.map(({ title }, i) => (
+    <Hit
+      area={[12, 51 + i * 74, 446, 66]}
+      label={title}
+      role="checkbox"
+      aria-checked="false"
+      data-task={i}
+      data-row={i}
+    />
+  ))}
+  {waiting.map(({ person, title }, i) => (
+    <Hit
+      area={[12, 337 + i * 74, 446, 66]}
+      label={'See source for ' + title}
+      data-source={person}
+      data-row={i + tasks.length}
+      aria-haspopup="dialog"
+    />
+  ))}
+</div>
+<style>
+  .tasks {
+    position: relative;
+  }
+  .tasks :global([data-row]:focus) {
+    background-color: #7445ed17;
+  }
+  .tasks > svg {
+    width: 100%;
+  }
+</style>

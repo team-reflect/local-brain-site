@@ -43,3 +43,35 @@ test('provides a readable page with working disclosure controls', async ({ page 
     .analyze();
   expect(results.violations).toEqual([]);
 });
+
+test('serves the original landscape, link preview and every on-page destination', async ({
+  page,
+}) => {
+  await page.goto('/');
+  const missing = await page
+    .locator('a[href^="#"]')
+    .evaluateAll((links) =>
+      links
+        .map((link) => link.getAttribute('href')!)
+        .filter((hash) => !document.getElementById(hash.slice(1))),
+    );
+  expect(missing).toEqual([]);
+  const site = 'https://local-brain-site.vercel.app/';
+  await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href', site);
+  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
+    'content',
+    site + 'share.jpg',
+  );
+  await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute(
+    'content',
+    'summary_large_image',
+  );
+  const sizes = await page.evaluate(async () => {
+    const card = new Image();
+    card.src = '/share.jpg';
+    const landscape = document.querySelector<HTMLImageElement>('img.ridges')!;
+    await Promise.all([card.decode(), landscape.decode()]);
+    return [card.naturalWidth, card.naturalHeight, landscape.naturalWidth, landscape.naturalHeight];
+  });
+  expect(sizes).toEqual([1200, 630, 1440, 820]);
+});

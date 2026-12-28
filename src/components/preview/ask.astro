@@ -1,0 +1,122 @@
+---
+import { ArrowUp, CircleCheck, FileText, Mail, Sparkles } from '@lucide/astro';
+import Hit from './hit.astro';
+
+const answers = [
+  {
+    question: 'What did I promise Maya?',
+    lines: [
+      'One PDF of the cover by noon today.',
+      'That keeps the Friday print slot. Jon will',
+      'check the 8 mm spine width at 9:30.',
+    ],
+    citation: 'Email and review',
+    person: 'maya jon',
+    prompt: 'What am I waiting for?',
+    icon: Mail,
+  },
+  {
+    question: 'What am I waiting for?',
+    lines: [
+      'Maya will send paper samples tomorrow.',
+      'Jules is sending a new floor plan for the',
+      'studio at Canal Yard.',
+    ],
+    citation: 'Two messages',
+    person: 'jules maya',
+    prompt: 'Who can introduce me to Nina?',
+    icon: FileText,
+  },
+  {
+    question: 'Who can introduce me to Nina?',
+    lines: [
+      'Ask Maya. She reports to Nina at Alder',
+      'Press and offered to introduce you.',
+      'Jon has worked with Nina too.',
+    ],
+    citation: 'Introduction notes',
+    person: 'nina jon',
+    prompt: 'What did I promise Maya?',
+    icon: FileText,
+  },
+];
+---
+
+<div class="ask-samples" aria-live="polite">
+  {answers.map(({ question, lines, citation, person, prompt, icon: Icon }, index) => (
+    <div class="sample" data-answer={index} hidden={index !== 0}>
+      <svg viewBox="0 0 470 522" role="img" aria-label={`${question} ${lines.join(' ')}`}>
+        <rect x="123" y="37" width="320" height="47" rx="23.5" fill="#6b41e6" />
+        <text x="283" y="67" font-size="17.6" fill="white" font-weight="480" text-anchor="middle">
+          {question}
+        </text>
+        <Sparkles x="25" y="125" size={21} color="#6940df" />
+        {lines.map((line, i) => (
+          <text x="57" y={142 + i * 29} font-size="17.3" font-weight="425">
+            {line}
+          </text>
+        ))}
+        <g transform="translate(57 222)">
+          <rect width="202" height="37" rx="13" fill="#f2effd" />
+          <Icon x="13" y="10" size={17} stroke-width={1.8} color="#6b3bd9" />
+          <text x="39" y="24" font-size="15" font-weight="530" fill="#6537c5">
+            {citation}
+          </text>
+        </g>
+        <g color="#6a627c" fill="#6a627c">
+          <CircleCheck x="57" y="280" size={16} stroke-width={1.8} />
+          <text x="80" y="293" font-size="13.5">
+            Checked your contacts and notes
+          </text>
+        </g>
+        <text x="29" y="412" fill="#706780" font-size="15" font-weight="540">
+          Try another question
+        </text>
+        <rect
+          x="24"
+          y="430"
+          width="422"
+          height="61"
+          rx="30"
+          class="paper"
+          fill="white"
+          stroke="#e6e1ee"
+        />
+        <text x="44" y="467" font-size="17.2" font-weight="470">
+          {prompt}
+        </text>
+        <circle cx="414" cy="460" r="20" fill="#7145ed" />
+        <ArrowUp x="403" y="449" size={22} color="white" />
+      </svg>
+      <Hit
+        area={[55, 218, 206, 45]}
+        label={'Open source for ' + citation}
+        data-source={person}
+        aria-haspopup="dialog"
+      />
+      <Hit area={[24, 430, 422, 61]} label={prompt} data-question={(index + 1) % answers.length} />
+    </div>
+  ))}
+</div>
+<style>
+  .sample {
+    position: relative;
+  }
+  .sample > svg {
+    width: 100%;
+  }
+  .sample :global([data-question]) {
+    border-radius: 999px;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .sample:not([hidden]) svg {
+      animation: question-in 0.24s var(--ease);
+    }
+    @keyframes question-in {
+      from {
+        opacity: 0;
+        transform: translateY(4px);
+      }
+    }
+  }
+</style>

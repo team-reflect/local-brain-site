@@ -1,0 +1,85 @@
+---
+import { ArrowUpRight, FileText, Folder, SquareCheckBig } from '@lucide/astro';
+import { people } from '../../lib/people';
+import { tasks } from '../../lib/example';
+import Hit from './hit.astro';
+---
+
+<div class="profiles">
+  {people.map(({ id, name, job, org, project, context, quote, note, next }, i) => (
+    <div class="profile" data-profile={id} hidden={i !== 0}>
+      <svg
+        viewBox="0 0 404 522"
+        role="img"
+        aria-label={`${name}, ${job} at ${org}. ${context.join(' ')} ${quote.join(' ')}`}
+      >
+        <path d="M0 0V522" stroke="#e9e6ef" stroke-width="2" />
+        <use href={`#${id}`} x="24" y="32" width="64" height="64" />
+        <text x="102" y="58" font-size="22" font-weight="660">
+          {name}
+        </text>
+        <text x="102" y="82" font-size="14.2" fill="#645c74">
+          {job} · {org}
+        </text>
+        <text x="24" y="137" font-size="15.7">
+          {context[0]}
+        </text>
+        <text x="24" y="162" font-size="15.7">
+          {context[1]}
+        </text>
+        <path d="M24 191H380M24 367H380" stroke="#ebe9ef" />
+        <text x="24" y="227" font-size="18" font-weight="620">
+          Recent activity
+        </text>
+        <FileText x="24" y="251" size={18} color="#6a45e5" />
+        <text x="52" y="265" font-weight="540" font-size="15.3" fill="#663bd6">
+          {note}
+        </text>
+        <ArrowUpRight x="356" y="251" size={18} color="#6a45e5" />
+        <text x="24" y="302" font-size="15.5" fill="#625b71">
+          {quote[0]}
+        </text>
+        <text x="24" y="327" font-size="15.5" fill="#625b71">
+          {quote[1]}
+        </text>
+        <text x="24" y="405" font-size="18" font-weight="620" data-next={id}>
+          Next up
+        </text>
+        <SquareCheckBig x="24" y="429" size={18} color="#6440d6" />
+        <text
+          x="52"
+          y="444"
+          data-strike={tasks.findIndex((task) => task.person === id)}
+          font-weight="530"
+          font-size="15.8"
+        >
+          {next}
+        </text>
+        <Folder x="52" y="458" size={16} color="#806abd" />
+        <text x="74" y="471" font-size="14" fill="#625b71">
+          {project}
+        </text>
+      </svg>
+      <Hit
+        area={[14, 237, 376, 111]}
+        box={[404, 522]}
+        label={'Read ' + note}
+        data-source={id}
+        aria-haspopup="dialog"
+      />
+    </div>
+  ))}
+</div>
+<style>
+  .profile {
+    position: relative;
+  }
+  .profile > svg {
+    width: 100%;
+  }
+  @media (max-width: 840px) {
+    .profiles {
+      display: none;
+    }
+  }
+</style>

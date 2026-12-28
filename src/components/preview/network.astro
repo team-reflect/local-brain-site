@@ -1,0 +1,99 @@
+---
+import { ArrowUpRight, Users, UserRound } from '@lucide/astro';
+import { people } from '../../lib/people';
+import Hit from './hit.astro';
+const layout = [
+  [222, 102],
+  [366, 308],
+  [370, 117],
+  [91, 314],
+  [76, 111],
+];
+---
+
+<div class="sample-network">
+  <svg viewBox="0 0 470 522" aria-hidden="true">
+    <defs>
+      <pattern id="network-paper" width="18" height="18" patternUnits="userSpaceOnUse">
+        <circle cx="8" cy="8" r="1" fill="#d9d5e7" />
+      </pattern>
+    </defs>
+    <rect width="470" height="415" fill="url(#network-paper)" />
+    <path
+      d="M76 111 227 241 222 102 370 117 366 308 227 241 91 314 76 111 M222 102 366 308"
+      fill="none"
+      stroke="#d7cbf7"
+      stroke-width="2.5"
+    />
+    <circle cx="227" cy="241" r="38" fill="#e9e4fc" />
+    <circle cx="227" cy="241" r="32" fill="#6941e9" stroke="white" stroke-width="3" />
+    <UserRound x="210" y="224" size={34} color="white" stroke-width={1.75} />
+    <text x="227" y="298" text-anchor="middle" font-size="16" font-weight="590">
+      You
+    </text>
+    {people.map(({ id, name }, i) => {
+      const [x, y] = layout[i];
+      return (
+        <g transform={`translate(${x} ${y})`}>
+          <circle
+            data-ring={id}
+            r="37"
+            stroke="#7647ee"
+            stroke-width="2.8"
+            fill="#f4edff"
+            opacity={i === 0 ? 1 : 0}
+          />
+          <circle r="33" fill="white" class="paper" />
+          <use href={`#${id}`} x="-30" y="-30" width="60" height="60" />
+          <text
+            y="58"
+            font-size="16"
+            font-weight="550"
+            text-anchor="middle"
+            paint-order="stroke"
+            stroke="white"
+            stroke-width="5"
+          >
+            {name}
+          </text>
+        </g>
+      );
+    })}
+    <path d="M0 415H470" stroke="#e7e5ee" />
+    <Users x="25" y="437" size={20} color="#6c3add" />
+    <text x="56" y="454" font-size="18" font-weight="605" data-profile-heading>
+      {people[0].name} · {people[0].org}
+    </text>
+    <ArrowUpRight x="424" y="437" size={20} color="#6c3add" />
+    <text x="56" y="486" font-size="16" data-profile-line>
+      {people[0].context[1]}
+    </text>
+  </svg>
+  {people.map(({ id, name }, i) => (
+    <Hit
+      area={[layout[i][0] - 53, layout[i][1] - 43, 106, 110]}
+      label={name}
+      data-select-person={id}
+      aria-pressed={i === 0}
+    />
+  ))}
+  <Hit
+    area={[12, 423, 446, 88]}
+    label={'Read the note for ' + people[0].name}
+    data-network-note
+    data-source={people[0].id}
+    aria-haspopup="dialog"
+  />
+  <span class="visually-hidden" role="status"></span>
+</div>
+<style>
+  .sample-network {
+    position: relative;
+  }
+  .sample-network > svg {
+    width: 100%;
+  }
+  [data-ring] {
+    transition: opacity 0.2s var(--ease);
+  }
+</style>

@@ -12,7 +12,9 @@ test('switches between the morning sources and the resulting brief', async ({ pa
   await expect(back).toBeFocused();
   await back.press('Space');
   await expect(summary).toBeHidden();
-  await expect(page.getByText('Could you send one PDF by noon today?')).toBeVisible();
+  await expect(
+    page.locator('#morning-example').getByText('Could you send one PDF by noon today?'),
+  ).toBeVisible();
 });
 
 test('separates your own tasks from promises made by other people', async ({ page }) => {
@@ -31,9 +33,9 @@ test('checks an answer against the meeting note and compares two introductions',
 }) => {
   await page.goto('/');
   await page.getByRole('button', { name: 'Read the original note' }).click();
-  await expect(page.getByText(/On this paper stock/)).toBeVisible();
+  await expect(page.locator('.source').getByText(/On this paper stock/)).toBeVisible();
   await page.getByRole('button', { name: 'Back to the answer' }).click();
-  await expect(page.getByText(/On this paper stock/)).toBeHidden();
+  await expect(page.locator('.source').getByText(/On this paper stock/)).toBeHidden();
   await page.getByRole('button', { name: 'See the path through Jon' }).click();
   await expect(page.getByText('Jon and Nina are colleagues')).toBeVisible();
   await page.getByRole('button', { name: 'See the path through Maya' }).click();
@@ -46,7 +48,9 @@ test('uses local artwork with a readable default state when scripts are disabled
 }) => {
   const page = await browser.newPage({ baseURL, javaScriptEnabled: false });
   await page.goto('/');
-  await expect(page.getByText('Could you send one PDF by noon today?')).toBeVisible();
+  await expect(
+    page.locator('#morning-example').getByText('Could you send one PDF by noon today?'),
+  ).toBeVisible();
   await expect(page.locator('[data-switch]:visible')).toHaveCount(0);
   const references = await page
     .locator('svg use')
@@ -68,7 +72,8 @@ test('shows queries and the local MCP setup for each agent', async ({ page }) =>
   await expect(
     terminal.locator('code').filter({ hasText: 'SELECT title FROM tasks' }),
   ).toBeVisible();
-  await expect(terminal.getByText('Paper samples from Maya')).toBeVisible();
+  await expect(terminal.locator('.sql-code samp')).toContainText('Paper samples from Maya');
+  await expect(terminal.locator('.sql-code samp')).toContainText('New floor plan from Jules');
   await terminal.getByRole('radio', { name: 'MCP' }).check();
   await expect(
     terminal.locator('code').filter({ hasText: 'claude mcp add local-brain -- brain mcp' }),

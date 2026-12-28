@@ -1,5 +1,6 @@
 ---
 import { ArrowUpRight, Terminal } from '@lucide/astro';
+import { waiting } from '../../lib/example';
 import { github } from '../../lib/product';
 ---
 
@@ -49,7 +50,14 @@ import { github } from '../../lib/product';
         <pre><code><b>sqlite3</b> <i>"$(brain path)"</i> \
   "SELECT title FROM tasks
    WHERE status = <i>'waiting'</i>;"</code></pre>
-        <samp>Paper samples from Maya</samp>
+        <samp>
+          {waiting.map(({ title }, index) => (
+            <>
+              {index > 0 && <br />}
+              {title}
+            </>
+          ))}
+        </samp>
       </div>
       <div class="mcp-code">
         <span># Connect Claude Code</span>
@@ -157,6 +165,8 @@ import { github } from '../../lib/product';
   }
   pre {
     white-space: pre-wrap;
+    -webkit-user-select: all;
+    user-select: all;
     font: inherit;
     margin: 0 0 1.4em;
   }
