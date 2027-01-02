@@ -1,6 +1,6 @@
 # Local Brain website
 
-[View the live website](https://local-brain-site.vercel.app) for [Local Brain](https://github.com/team-reflect/local-brain), a personal CRM for Mac. The app and its installer live in the linked repository.
+[View the live website](https://mylocalbrain.app) for [Local Brain](https://github.com/team-reflect/local-brain), a personal CRM for Mac. The app and its installer live in the linked repository.
 
 ## Local development
 
