@@ -56,9 +56,14 @@ test('serves the original landscape, link preview and every on-page destination'
         .filter((hash) => !document.getElementById(hash.slice(1))),
     );
   expect(missing).toEqual([]);
-  const site = 'https://local-brain-site.vercel.app/';
+  const site = 'https://mylocalbrain.app/';
   await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href', site);
+  await expect(page.locator('meta[property="og:url"]')).toHaveAttribute('content', site);
   await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
+    'content',
+    site + 'share.jpg',
+  );
+  await expect(page.locator('meta[name="twitter:image"]')).toHaveAttribute(
     'content',
     site + 'share.jpg',
   );
